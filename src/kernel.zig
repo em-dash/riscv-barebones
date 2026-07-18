@@ -3,7 +3,7 @@ const uart = @import("uart.zig");
 
 // Here we set up a printf-like writer from the standard library by providing
 // a way to output via the UART.
-pub fn drainUart(w: *std.io.Writer, data: []const []const u8, splat: usize) !usize {
+pub fn drainUart(w: *std.Io.Writer, data: []const []const u8, splat: usize) !usize {
     _ = try uartPutStr(w.buffer);
     w.end = 0;
     var bytes_written: usize = 0;
@@ -18,7 +18,7 @@ pub fn drainUart(w: *std.io.Writer, data: []const []const u8, splat: usize) !usi
     return bytes_written;
 }
 
-var uart_writer = std.io.Writer{
+var uart_writer = std.Io.Writer{
     .buffer = &[_]u8{} ** 1024,
     .end = 0,
     .vtable = &.{ .drain = drainUart },

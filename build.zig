@@ -20,7 +20,7 @@ pub fn build(b: *std.Build) anyerror!void {
 
     kernel.setLinkerScript(b.path("src/linker.lds"));
 
-    kernel.addCSourceFiles(.{
+    kernel.root_module.addCSourceFiles(.{
         .files = &.{"src/boot.S"},
         .flags = &.{ "-x", "assembler-with-cpp" },
     });
